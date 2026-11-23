@@ -56,11 +56,11 @@ window.LEGEND_GROUPS = [
     [4210, 'Intensive Pastures', '#28A878'],
     [4220, 'Extensive Pastures', '#4F9275'],
     [4230, 'Forest Pastures', '#6F9583'],
-    [5000, 'Alpine Pastures', '#9A9650']]},
-  {title: 'Other land cover', colour: '#8C928B', classes: [
-    [6100, 'Forest', '#687568'],
-    [6200, 'Unproductive Area', '#C7C7C2'],
-    [6300, 'Built-up', '#999999'],
-    [6400, 'Wetland', '#78918A'],
-    [6500, 'Water', '#718A99']]}
+    [5000, 'Alpine Pastures', '#DCDDA8']]},
+  {title: 'Other land cover', colour: '#C4CEC6', classes: [
+    [6100, 'Forest', '#A3C2A8'],
+    [6200, 'Unproductive Area', '#E3E8EC'],
+    [6300, 'Built-up', '#D6D2CE'],
+    [6400, 'Wetland', '#B5DCD3'],
+    [6500, 'Water', '#8FBCE6']]}
 ];
