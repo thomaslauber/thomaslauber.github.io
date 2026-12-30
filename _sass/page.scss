@@ -732,3 +732,51 @@ $button-size: 1.5rem;
 #goog-wm-sb {
 	@extend .btn;
 }
+
+/* Short CV in the author sidebar */
+.bio-cv {
+	margin-top: 1.5em;
+	h4 {
+		margin: 1em 0 .3em;
+	}
+	span {
+		opacity: .7;
+	}
+}
+.article-author-side .bio-cv p {
+	margin: 0 0 .6em;
+	font-size: .85em;
+	font-style: normal;
+	line-height: 1.35;
+}
+
+/* Compact profile header on phones, where the sidebar was hidden */
+@media only screen and (max-width: 37.49em) {
+	.article-author-side {
+		display: block;
+		margin: 0 0 1.5em;
+		padding: 0 8.3%;
+		overflow: hidden;
+		.bio-photo {
+			float: left;
+			width: 84px;
+			margin-right: 16px;
+		}
+		h3 {
+			margin: 6px 0 0;
+		}
+		p {
+			margin: 0 0 6px;
+		}
+		.author-social {
+			display: inline-block;
+			margin: 0 10px 4px 0;
+			i {
+				margin-right: .3em;
+			}
+		}
+		.bio-cv {
+			display: none;
+		}
+	}
+}
