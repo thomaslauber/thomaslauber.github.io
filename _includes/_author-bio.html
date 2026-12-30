@@ -7,7 +7,7 @@
 {% if author.avatar contains 'http' %}
 	<img src="{{ author.avatar }}" class="bio-photo" alt="{{ author.name }} bio photo">
 {% else %}
-	<img src="{{ site.url }}/images/{{ author.avatar }}" class="bio-photo" alt="{{ author.name }} bio photo">
+	<img src="/images/{{ author.avatar }}" class="bio-photo" alt="{{ author.name }} bio photo">
 {% endif %}
 
 <h3 itemprop="name">{{ author.name }}</h3>
@@ -44,5 +44,5 @@
 
   <!-- Mailing address -->
 
-<!--   <br><h4><u><a href="{{ site.url }}/DHupkes_CV.pdf"><font color="brown" target="_blank">Curriculum Vitae</font></a></u></h4><br> -->
+<!--   <br><h4><u><a href="/DHupkes_CV.pdf"><font color="brown" target="_blank">Curriculum Vitae</font></a></u></h4><br> -->
 </div>

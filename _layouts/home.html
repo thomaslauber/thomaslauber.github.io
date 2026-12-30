@@ -19,7 +19,7 @@
     {% if page.image.feature contains 'http' %}
       "{{ page.image.feature }}"
     {% else %}
-      "{{ site.url }}/images/{{ page.image.feature }}"
+      "/images/{{ page.image.feature }}"
     {% endif %}
   alt="{{ page.title }} feature image">
   {% if page.image.credit %}
@@ -33,7 +33,7 @@
     {% include _author-bio.html %}
   </div>
 <!--  <div id="index">
-    <h3><a href="{{ site.url}}/home/">Recent Posts</a></h3>
+    <h3><a href="/home/">Recent Posts</a></h3>
     {% for post in site.posts limit:5 %}    
     <article>
       {% if post.link %}
