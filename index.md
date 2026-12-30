@@ -18,8 +18,6 @@ From a young age, I have wanted to understand the places around me. Why is that 
 
 ## Featured work
 
-**[Crop1990](/crop1990/)**: Annual maps of 51 crop, grassland and land cover classes for all of Switzerland, from 1985 to 2025.
-
 **SwissCrop25**: A national benchmark for testing crop-mapping models under realistic conditions, with seven growing seasons and 73 crop classes. Presented at the TerraBytes II workshop at ECCV 2026. [Paper](https://arxiv.org/abs/2608.09497){:target="_blank"} · [Dataset](https://huggingface.co/datasets/EOA-team/SwissCrop25){:target="_blank"} · [Code](https://github.com/thomaslauber/SwissCrop25){:target="_blank"}
 
 **[SEED Index](https://www.seed-index.com/){:target="_blank"}**: A global measure of biocomplexity that combines genetic, species and ecosystem diversity. I contributed to the method development and prototyping.
