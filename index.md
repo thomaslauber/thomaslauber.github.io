@@ -1,8 +1,8 @@
 ---
 layout: page
 title: About me
-excerpt: "A minimal Jekyll theme for your blog by designer Michael Rose."
-tags: [Jekyll, theme, responsive, blog, template]
+excerpt: "Thomas Lauber is a geospatial data scientist at Agroscope, mapping crops, grasslands and forests from satellite imagery."
+tags: [geospatial data science, remote sensing, ecology, crop mapping]
 ---
 
 My name is Tom, and I am an ecologist who has always been captivated by the complexity and interconnectedness of nature. From a young age, I have been driven by a desire to understand the world around me: Why is that tree growing here? How did this landscape come to be? And what are the unseen forces that make this place so unique? These questions sparked my interest in environmental sciences and ultimately led me to pursue a career as a geospatial data scientist. Every day, I strive to explore the complexities of the natural world and to uncover insights that help protect the environment around us.
@@ -35,7 +35,7 @@ In my free time, I love spending time outside, whether it is hiking in the mount
 * Delavaux, C. S., Crowther, T. W., Zohner, C. M., Robmann, N. M., Lauber, T., Van den Hoogen, J., ... & Parthasarathy, N. (2023). [Native diversity buffers against severity of non-native tree invasions.](https://www.nature.com/articles/s41586-023-06440-7){:target="blank"}
 *Nature*
 <br><br>
-* Wuepper, D., Borrelli, P., Panagos, P., Lauber, T., Crowther, T., Thomas, A., & Robinson, D. A. (2021). [A ‘debt’based approach to land degradation as an indicator of global change.](https://onlinelibrary.wiley.com/doi/10.1111/gcb.15830){:target="blank"}
+* Wuepper, D., Borrelli, P., Panagos, P., Lauber, T., Crowther, T., Thomas, A., & Robinson, D. A. (2021). [A ‘debt’-based approach to land degradation as an indicator of global change.](https://onlinelibrary.wiley.com/doi/10.1111/gcb.15830){:target="blank"}
 *Global Change Biology*
 <br><br>
 * van den Hoogen, J., Robmann, N., Routh, D., Lauber, T., van Tiel, N., Danylo, O., & Crowther, T. W. (2021). [A geospatial mapping pipeline for ecologists.](https://www.biorxiv.org/content/10.1101/2021.07.07.451145v1.abstract){:target="blank"}

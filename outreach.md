@@ -1,12 +1,12 @@
 ---
 layout: page
 title: Outreach
-excerpt: "Outreach"
-tags: [Jekyll, theme, responsive, blog, template]
+excerpt: "Making geospatial and ecological data accessible: Restor, museum installations and data visualization by Thomas Lauber."
+tags: [outreach, data visualization, Restor]
 ---
 
 
-I believe data should tell a story - one that is accessible, engaging and impactful, whether in a scientific publication or an art installation. A good story is a story that is easily understandable by everyone. My outreach work focuses on making geospatial and ecological data more intuituive and accessible for researchers, conservationists, and the public.
+I believe data should tell a story - one that is accessible, engaging and impactful, whether in a scientific publication or an art installation. A good story is a story that is easily understandable by everyone. My outreach work focuses on making geospatial and ecological data more intuitive and accessible for researchers, conservationists, and the public.
 <br><br>
 
 ## Restor 
