@@ -3,254 +3,147 @@ layout: null
 sitemap: false
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forest fragmentation – Thomas Lauber</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping every forest patch on Earth – Thomas Lauber</title>
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; color: #4a4a4a; background: #fff; font: 1.15rem/1.6 "Noto Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-a { color: #485fc7; text-decoration: none; }
-a:hover { color: #363636; text-decoration: underline; }
-.topbar, footer { display: flex; justify-content: space-between; gap: 1rem; max-width: 960px; margin: 0 auto; padding: 1.25rem 1.5rem; font-size: 1rem; }
-footer { padding: 2.5rem 1.5rem; }
-.wrap { max-width: 1008px; margin: 0 auto; padding: 0 1.5rem; }
-.centered { text-align: center; padding-top: 1.5rem; padding-bottom: 2.5rem; }
-h1, h2, strong, dd { color: #363636; font-weight: 600; }
-h1 { font-size: 3rem; line-height: 1.125; margin: 0 0 .5rem; }
-h2 { font-size: 2rem; line-height: 1.2; margin: 0 0 1.5rem; text-align: center; }
-h1 sub { font-size: .6em; }
-.subtitle { font-size: 1.9rem; line-height: 1.25; margin: 0 0 1.5rem; }
-.meta { margin: 0; font-size: 1.2rem; }
-.buttons { margin: 1.5rem 0; }
-.buttons a { display: inline-block; margin: 0 .25rem .5rem; padding: .5rem 1.1rem; border-radius: 99px; background: #363636; color: #fff; font-size: 1rem; line-height: 1.5; }
-.buttons a:hover { background: #292929; text-decoration: none; }
-figure { margin: 0 0 1.5rem; }
-figure img { display: block; width: 100%; height: auto; margin: 0 auto; }
-figure iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-.noimage { display: flex; align-items: center; justify-content: center; aspect-ratio: 9 / 4; background: #e6ece6; color: #5d6b5d; }
-figcaption { margin-top: .75rem; font-size: .85rem; }
-.summary { font-size: 1.25rem; line-height: 1.4; margin: 0; }
-section { padding: 2.75rem 0; }
-.shaded { background: #f5f5f5; }
-section p { margin: 0 0 1.1rem; }
-section li { margin-bottom: .6rem; }
-.numbers { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 1rem; margin: 0 0 2rem; text-align: center; }
-.numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; flex: 1 1 150px; max-width: 230px; }
-.numbers dd { margin: 0; font-size: 1.6rem; line-height: 1.4; }
-.numbers dt { font-size: .9rem; line-height: 1.45; }
-@media (max-width: 600px) {
-  h1 { font-size: 2.3rem; }
-  .subtitle { font-size: 1.35rem; }
-  h2 { font-size: 1.6rem; }
-  body { font-size: 1.05rem; }
-}
-
-.centered { padding-bottom: 1.5rem; }
-.scroll-hint { margin-top: 1.5rem; font-size: 1rem; }
-.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
-.stage { order: 2; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
-.stage svg { display: block; width: 100%; max-height: 66vh; background: #f3efe6; border-radius: 8px; }
-.stage rect.c { fill: #2f6b45; transition: transform .9s ease, fill .5s; }
-.edges rect.c.e { fill: #a9cf8f; }
-.compare rect.c.small { fill: #a9cf8f; }
-.stats { display: flex; justify-content: space-between; gap: .75rem; margin: 1rem 0 0; text-align: center; }
-.stats div { flex: 1; display: flex; flex-direction: column-reverse; }
-.stats dd { margin: 0; font-size: 1.6rem; line-height: 1.3; }
-.stats dt { font-size: .9rem; line-height: 1.3; }
-.note { margin: .6rem 0 0; font-size: .8rem; text-align: center; }
-.mapslot { display: none; }
-.mapslot img { display: block; width: 100%; height: auto; }
-.key { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.5rem; margin-top: .9rem; font-size: .9rem; }
-.key i { display: inline-block; width: .85em; height: .85em; margin-right: .45em; border-radius: 2px; }
-#land { display: none; position: relative; width: 100%; aspect-ratio: 1; max-height: 66vh; overflow: hidden; border-radius: 8px; background: #26382b; }
-#land > div { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: 1; transform: translateY(-50%); display: grid; grid-template-columns: repeat(4, 1fr); transition: opacity .8s, filter .8s; }
-#land img { display: block; width: 100%; aspect-ratio: 1; }
-.sat { filter: brightness(1.35) saturate(1.1); }
-.pat { opacity: 0; image-rendering: pixelated; }
-.mask .pat { opacity: .7; filter: brightness(0) invert(.75) sepia(1) hue-rotate(50deg) saturate(3); }
-.patches .pat { opacity: .85; }
-.look #land, .mask #land, .patches #land { display: block; }
-.look #g, .mask #g, .patches #g { display: none; } .look .stats, .mask .stats, .patches .stats { display: none; }
-.world .mapslot { display: block; } .world #g, .world .stats { display: none; }
-.explore .slot { display: flex; align-items: center; justify-content: center; min-height: 380px; padding: 2rem; border-radius: 8px; background: #e6ece6; color: #5d6b5d; text-align: center; }
-.step { min-height: 75vh; display: flex; align-items: center; }
-.step h3 { margin: 0 0 .75rem; font-size: 1.6rem; line-height: 1.2; color: #363636; font-weight: 600; }
-.step p { margin: 0; }
-.card { opacity: .35; transition: opacity .4s; }
-.step.on .card { opacity: 1; }
-.after { margin-top: 2rem; }
-.studies { list-style: none; padding: 0; text-align: center; }
-.credit { margin-top: 1.75rem; text-align: center; font-size: 1.05rem; }
-@media (max-width: 760px) {
-  .story { display: block; padding: 0; }
-  .stage { height: auto; padding: .75rem 1.5rem .9rem; background: #fff; border-bottom: 1px solid #e3e3e3; z-index: 1; }
-  .stage svg { height: 36vh; } .stage { min-height: 384px; box-sizing: border-box; } #land { height: 300px; aspect-ratio: auto; }
-  .stats { margin-top: .6rem; } .stats dd { font-size: 1.25rem; } .stats dt { font-size: .8rem; } .note { margin-top: .25rem; }
-  .step { min-height: 50vh; padding: 1.5rem; align-items: flex-start; }
-  .step h3 { font-size: 1.35rem; }
-}
-@media (prefers-reduced-motion: reduce) { .stage rect.c, .card { transition: none; } }
-.mapbox { position: relative; }
-#patchmap { height: 70vh; min-height: 380px; border-radius: 8px; background: #e9e6df; z-index: 0; font: inherit; }
-.fade { display: flex; align-items: center; gap: .6rem; } .fade input { width: 130px; accent-color: #363636; }
-#patchmap .sat { filter: brightness(1.35) saturate(1.1); }
-.studies { max-width: 860px; margin: 0 auto; } .studies li { text-align: left; margin-bottom: 1.1rem; } .studies strong { display: block; } .studies span { font-size: 1rem; }
-.mapbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-top: 1rem; font-size: 1rem; }
-.toggle button { padding: .4rem 1rem; border: 1px solid #363636; background: #fff; color: #363636; font: inherit; cursor: pointer; }
-.toggle button:first-child { border-radius: 99px 0 0 99px; } .toggle button:last-child { border-radius: 0 99px 99px 0; border-left: 0; }
-.toggle button[aria-pressed="true"] { background: #363636; color: #fff; }
-#patchinfo { margin: 1rem 0 .75rem; text-align: center; font-size: 1.25rem; color: #363636; }
-.ramp { display: flex; align-items: center; justify-content: center; gap: .6rem; font-size: .9rem; }
-.ramp i { width: 160px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #f2e6a7, #c7dc8c, #7fbf7b, #3f9455, #14532d); }
-.explore .note { margin-top: 1rem; }
-.places { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem 1rem; margin-top: 1rem; font-size: 1rem; }
-.places button { border: 0; padding: .2rem 0; background: none; color: #485fc7; font: inherit; cursor: pointer; text-decoration: underline; }
-#patchmap .leaflet-control-attribution { font-size: .7rem; line-height: 1.4; }
-@media (max-width: 760px) { #patchmap { height: 55vh; } }
-
-/* full-screen story */
-.story { display: block; position: relative; max-width: none; padding: 0; margin-top: 1rem; }
-.stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; padding: 0; display: block; overflow: hidden; background: #f3efe6; border: 0; z-index: 0; }
-.steps { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
-.step { min-height: 125vh; padding: 0 5vw; display: flex; align-items: center; }
-.step:last-child { min-height: 100vh; }
-.card { opacity: 1; max-width: 400px; padding: 1.6rem 1.75rem; border-radius: 8px; background: rgba(255,255,255,.95); pointer-events: auto; }
-.card h2 { margin: 0 0 .7rem; text-align: left; font-size: 1.55rem; }
-.stage #land { position: absolute; inset: 0; height: auto; max-height: none; aspect-ratio: auto; border-radius: 0; }
-.stage #land > div { left: 50%; top: 50%; width: max(100vw, 150vh); aspect-ratio: 3 / 2; transform: translate(-50%, -50%); grid-template-columns: repeat(6, 1fr); }
-.stage #g { position: absolute; left: 40vw; top: 6vh; width: 56vw; height: 72vh; max-height: none; background: none; }
-.stage .stats { position: absolute; left: 46vw; width: 44vw; bottom: 9vh; margin: 0; }
-.stage .mapslot { position: absolute; left: 36vw; width: 61vw; top: 50%; transform: translateY(-50%); height: auto; }
-.stage .note { position: absolute; right: 1rem; bottom: .8rem; margin: 0; padding: .25rem .6rem; border-radius: 4px; background: rgba(255,255,255,.88); text-align: right; font-size: .75rem; line-height: 1.35; max-width: 60vw; }
-@media (max-width: 760px) {
-  .step { min-height: 150vh; padding: 0 1rem; align-items: flex-end; padding-bottom: 12vh; }
-  .step:last-child { min-height: 130vh; }
-  .card { max-width: none; width: 100%; padding: 1.2rem 1.25rem; box-sizing: border-box; }
-  .card h2 { font-size: 1.35rem; }
-  .stage #g { left: 5vw; width: 90vw; top: 3vh; height: 46vh; }
-  .stage .stats { left: 5vw; width: 90vw; bottom: auto; top: 50vh; }
-  .stage .mapslot { left: 0; width: 100vw; top: 28vh; }
-  .stage .note { left: .5rem; right: .5rem; max-width: none; text-align: center; bottom: .5rem; }
-}
-.soon { display: flex; align-items: center; justify-content: center; height: 40vh; margin: 0 5vw; border-radius: 8px; background: #e6ece6; color: #5d6b5d; }
-</style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"></head><body>
+body { margin: 0; color: #4a4a4a; font: 1.1rem/1.6 "Noto Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+a { color: #3b55b8; } h1, h2, h3, strong { color: #2b2b2b; font-weight: 600; }
+.topbar { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 1.1rem 5vw; font-size: 1rem; }
+.topbar a, .topbar span { color: #fff; text-decoration: none; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+#map { position: sticky; top: 0; height: 100vh; height: 100svh; z-index: 0; background: #1c2a22; font: inherit; }
+.steps { position: relative; z-index: 2; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
+.step { min-height: 145vh; padding: 0 5vw; display: flex; align-items: center; } .step:first-child, .step:last-child { min-height: 100vh; min-height: 100svh; }
+.card { width: 410px; max-width: 100%; padding: 1.5rem 1.7rem; border-radius: 8px; background: rgba(255,255,255,.95); pointer-events: auto; }
+.card h1 { margin: 0 0 .8rem; font-size: 2.2rem; line-height: 1.15; } .card h2 { margin: 0 0 .6rem; font-size: 1.55rem; line-height: 1.2; } .card p { margin: 0; }
+.card .kick { margin-bottom: .35rem; font-size: .9rem; color: #2f6b45; } .card .hint { margin-top: 1.1rem; font-size: .95rem; }
+.leaflet-pane.fx { transition: opacity .8s; opacity: 0; } .fx img { image-rendering: pixelated; }
+.leaflet-sat-pane { filter: brightness(1.35) saturate(1.1); }
+.mask .leaflet-patches-pane { filter: brightness(0) invert(.75) sepia(1) hue-rotate(50deg) saturate(3); }
+#map .leaflet-control-attribution { font-size: .7rem; line-height: 1.4; } .leaflet-control-zoom { visibility: hidden; } .explore .leaflet-control-zoom { visibility: visible; }
+.places { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: .9rem 0; } .places button { border: 0; padding: .2rem 0; background: none; color: #3b55b8; font: inherit; text-decoration: underline; cursor: pointer; }
+.toggle { display: flex; } .toggle button { padding: .35rem .9rem; border: 1px solid #363636; background: #fff; color: #363636; font: inherit; font-size: 1rem; cursor: pointer; } .toggle button:first-child { border-radius: 99px 0 0 99px; } .toggle button:last-child { border-radius: 0 99px 99px 0; border-left: 0; } .toggle [aria-pressed="true"] { background: #363636; color: #fff; }
+.fade { display: flex; align-items: center; gap: .7rem; margin: .9rem 0; font-size: 1rem; } .fade input { flex: 1; min-width: 0; accent-color: #363636; }
+.card #info { padding-top: .8rem; border-top: 1px solid #ddd; font-size: 1.15rem; color: #2b2b2b; }
+.after { position: relative; z-index: 2; background: #fff; } .wrap { max-width: 820px; margin: 0 auto; padding: 4rem 1.5rem; } .wrap + .wrap { padding-top: 0; }
+.wrap h2 { margin: 0 0 1rem; font-size: 1.9rem; line-height: 1.2; } .wrap h3 { margin: 2rem 0 .4rem; font-size: 1.25rem; } .wrap p { margin: 0 0 1rem; }
+pre { margin: 1.5rem 0; padding: 1.2rem 1.3rem; overflow-x: auto; border-radius: 8px; background: #1f2a24; color: #e4ece6; font: .88rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+table { width: 100%; border-collapse: collapse; } td { padding: .6rem 0; border-top: 1px solid #ddd; vertical-align: top; } td:first-child { width: 34%; padding-right: 1rem; color: #2b2b2b; }
+.studies { list-style: none; margin: 0 0 1.5rem; padding: 0; } .studies li { margin-bottom: 1.1rem; } .studies strong { display: block; } .studies a strong { color: inherit; } .studies span { font-size: 1rem; }
+footer { display: flex; justify-content: space-between; padding: 2rem 5vw; border-top: 1px solid #ddd; }
+@media (max-width: 760px) { .step { align-items: flex-end; padding: 0 .8rem 11vh; } .step:first-child, .step:last-child { padding-bottom: 8vh; } .card { width: 100%; padding: 1.1rem 1.2rem; font-size: 1.02rem; } .card h1 { font-size: 1.75rem; } .card h2 { font-size: 1.3rem; } .places { margin: .5rem 0; } .fade { margin: .6rem 0; } }
+</style></head><body>
 <nav class="topbar"><a href="/">Thomas Lauber</a><span>Preview</span></nav>
 <main>
-<header class="wrap centered">
-<h1>Forest fragmentation</h1>
-<p class="subtitle">Why it matters how forests are arranged, not just how much is left</p>
-<p class="meta">Crowther Lab, ETH Zurich</p>
-<p class="scroll-hint">Scroll to walk through it ↓</p>
-</header>
-<div class="story">
-<div class="stage" id="stage">
-<svg id="g" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet"></svg>
-<div id="land" role="img" aria-label="Satellite image of the Emmental, Switzerland, with its forest patches"><div class="sat"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2883/4269.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2883/4270.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2883/4271.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2883/4272.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2883/4273.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2883/4274.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2884/4269.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2884/4270.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2884/4271.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2884/4272.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2884/4273.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2884/4274.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2885/4269.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2885/4270.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2885/4271.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2885/4272.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2885/4273.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2885/4274.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2886/4269.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2886/4270.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2886/4271.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2886/4272.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2886/4273.jpg"><img alt="" src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2886/4274.jpg"></div><div class="pat"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4269/2883"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4270/2883"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4271/2883"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4272/2883"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4273/2883"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4274/2883"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4269/2884"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4270/2884"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4271/2884"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4272/2884"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4273/2884"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4274/2884"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4269/2885"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4270/2885"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4271/2885"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4272/2885"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4273/2885"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4274/2885"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4269/2886"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4270/2886"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4271/2886"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4272/2886"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4273/2886"><img alt="" src="https://forest-map.thomaslauber.com/patches/13/4274/2886"></div></div>
-<div class="mapslot"><div class="soon">Global map to follow</div></div>
-<dl class="stats"><div><dt id="al">forest area</dt><dd id="a"></dd></div><div><dt>patches</dt><dd id="p"></dd></div><div><dt id="el">on the edge</dt><dd id="e"></dd></div></dl>
-<p class="note" id="note"></p>
-</div>
-<div class="steps"><div class="step" data-s="look"><div class="card"><h2>How many forests are in this image?</h2><p>The Emmental 🧀, Switzerland. Forest appears dark, meadows and fields lighter. How much forest there is can be read directly from the image. How many separate forests there are cannot.</p></div></div><div class="step" data-s="mask"><div class="card"><h2>Forest or not</h2><p>The starting point is a global tree cover map with a resolution of 30 metres. Every pixel with at least 30% canopy cover counts as forest. This gives the area, but not the structure.</p></div></div><div class="step" data-s="patches"><div class="card"><h2>From pixels to patches</h2><p>Forest pixels that touch each other are joined into one patch. Each colour marks a separate patch, divided from its neighbours by valleys, roads or fields.<br><br>We applied this to the whole world. The United States alone has <strong>17 million patches</strong>.</p></div></div><div class="step" data-s="one"><div class="card"><h2>Why structure matters</h2><p>A simplified forest. In one large patch, most of the area lies in the interior, away from any edge.</p></div></div><div class="step" data-s="edges"><div class="card"><h2>Same area, more edge</h2><p>Divided into 16 patches, the forest covers the same area, but more than half of it now lies at an edge. Edges are warmer in most regions and store on average <strong>16% less biomass</strong> than the interior.</p></div></div><div class="step" data-s="edges"><div class="card"><h2>Size affects growth</h2><p>Small patches also grow less. In the United States, a hectare in a very large forest is on average <strong>38% more productive</strong> than an isolated one.</p></div></div><div class="step" data-s="world"><div class="card"><h2>A global trend</h2><p>Between 2000 and 2020, <strong>more than half of the world’s forests became more fragmented</strong>, most strongly in the tropics.</p></div></div><div class="step" data-s="back"><div class="card"><h2>What helps</h2><p>Protected areas make a difference. In the tropics, fragmentation was up to <strong>82% lower</strong> inside them. Forest area alone is therefore not enough to judge the state of a forest. Its connectivity matters as well.</p></div></div></div>
-</div>
-<section class="after explore"><div class="wrap"><h2>Explore the patches</h2><p style="text-align:center">Every forest on Earth, as it was in 2010. Click on a forest to see the size of its patch.</p><div class="mapbox"><div id="patchmap"></div></div>
-<div class="mapbar"><div class="toggle" role="group" aria-label="Colours"><button type="button" data-layer="patches" aria-pressed="true">Separate patches</button><button type="button" data-layer="size" aria-pressed="false">Patch size</button></div><div class="toggle" role="group" aria-label="Background"><button type="button" data-base="sat" aria-pressed="true">Satellite</button><button type="button" data-base="light" aria-pressed="false">Map</button></div><label class="fade">Forest layer <input type="range" id="fade" min="0" max="100" value="80" aria-label="How strongly the forest layer is shown"></label></div>
-<div class="places"><span>Go to:</span><button type="button" data-at="46.95,7.85,11">Switzerland</button><button type="button" data-at="-10.3,-62.8,10">Rondônia, Brazil</button><button type="button" data-at="45.9,-123.2,10">Oregon, USA</button></div>
-<p id="patchinfo" aria-live="polite">Click on a forest to see the size of its patch.</p>
-<div class="ramp" id="ramp"><span>1 ha</span><i></i><span>1 million ha</span></div>
-<p class="note">Forest patches in 2010, at 30 m. Based on tree cover from Hansen et al. (2013), at least 30% canopy.</p></div></section>
-<section class="shaded"><div class="wrap"><h2>The studies</h2><ul class="studies"><li><a href="https://www.science.org/doi/abs/10.1126/science.adr6450"><strong>Fragmentation increased in over half of global forests from 2000 to 2020</strong></a><span>Zou, Y., Crowther, T. W., Smith, G. R., ... Lauber, T., ... &amp; Zohner, C. M. <em>Science</em>, 2025</span></li><li><a href="https://www.nature.com/articles/s41559-026-03075-5"><strong>Larger forest patches have greater per-area productivity</strong></a><span>Zou, Y., Smith, G. R., Lauber, T., Wan, J., Ma, H., Gorelick, N., Zohner, C. M., &amp; Crowther, T. W. <em>Nature Ecology &amp; Evolution</em>, 2026</span></li><li><a href="https://doi.org/10.1038/s41559-025-02840-2"><strong>A globally consistent negative effect of edge on aboveground forest biomass</strong></a><span>Yang, G., Crowther, T. W., Lauber, T., Zohner, C. M., &amp; Smith, G. R. <em>Nature Ecology &amp; Evolution</em>, 2025</span></li><li><a href="https://doi.org/10.1038/s43247-025-02626-1"><strong>Forest edges are globally warmer than interiors and exceed optimal temperatures for vegetation productivity</strong></a><span>Reek, J. E., Crowther, T. W., Lauber, T., ... &amp; Smith, G. R. <em>Communications Earth &amp; Environment</em>, 2025</span></li><li><a href="https://doi.org/10.1016/j.oneear.2026.101748"><strong>Field edges enhance crop yields in wet regions but suppress yields in dry regions across the United States</strong></a><span>Yang, G., Smith, G. R., Crowther, T. W., Lauber, T., &amp; Zohner, C. M. <em>One Earth</em>, 2026</span></li></ul><p class="credit">Yibiao Zou, Gayoung Yang and Josephine Reek led these studies at the Crowther Lab, ETH Zurich. I contributed datasets and code.</p></div></section>
-</main>
-<script>
-(function () {
-  var N = 24, C = 10, svg = document.getElementById('g'), stage = document.getElementById('stage'), cells = [];
-  function layout(k, gap) {
-    var n = N / k, off = (400 - N * C - (k - 1) * gap) / 2;
-    return function (i, j) {
-      var bi = Math.floor(i / n), bj = Math.floor(j / n), x = i % n, y = j % n;
-      return { x: off + i * C + bi * gap, y: off + j * C + bj * gap, e: x === 0 || y === 0 || x === n - 1 || y === n - 1 };
-    };
-  }
-  function pair(i, j) {
-    if (i < 18) return { x: 24 + i * C, y: 80 + j * C, e: false, small: false };
-    var q = (i - 18) * N + j, b = Math.floor(q / 9), r = q % 9;
-    return { x: 236 + (b % 4) * 38, y: 126 + Math.floor(b / 4) * 38 + Math.floor(r / 3) * C, dx: (r % 3) * C, e: true, small: true };
-  }
-  var L = { one: [layout(1, 0), 1], four: [layout(2, 40), 4], many: [layout(4, 34), 16], edges: [layout(4, 34), 16], compare: [pair, 17], world: [layout(4, 34), 16], back: [layout(1, 0), 1] };
-  for (var i = 0; i < N; i++) for (var j = 0; j < N; j++) {
-    var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    r.setAttribute('width', 9); r.setAttribute('height', 9); r.setAttribute('class', 'c'); svg.appendChild(r); cells.push([r, i, j]);
-  }
+<div class="story"><div id="map" role="application" aria-label="Map of forest patches"></div><div class="steps"><div class="step" data-s="world"><div class="card"><h1>Mapping every forest patch on Earth</h1><p>A map of forest area shows how much forest there is. It does not show whether that forest is connected. We mapped the individual patches for the whole world, at a resolution of 30 metres.</p><p class="hint">Scroll to start ↓</p></div></div><div class="step" data-s="look"><div class="card"><p class="kick">Emmental 🧀, Switzerland</p><h2>How many forests are in this image?</h2><p>Forest appears dark, meadows and fields lighter. The area can be read from the image. The number of separate forests cannot.</p></div></div><div class="step" data-s="mask"><div class="card"><p class="kick">Step 1</p><h2>Forest or not</h2><p>Every 30 m pixel with at least 30% canopy cover counts as forest. This gives the area, but not the structure.</p></div></div><div class="step" data-s="patches"><div class="card"><p class="kick">Step 2</p><h2>From pixels to patches</h2><p>Connected pixels are joined into one patch. Each colour marks a separate one. Valleys, roads and fields keep them apart.</p></div></div><div class="step" data-s="pixel"><div class="card"><p class="kick">Up close</p><h2>What counts as connected?</h2><p>Two pixels belong together if they share a side. Touching at a corner is not enough. One row of pixels without forest is enough to separate two patches.</p></div></div><div class="step" data-s="large"><div class="card"><p class="kick">Pacific Northwest, USA</p><h2>The difficult part is size</h2><p>Most patches are small. A few are enormous: the one in the centre covers <strong>7.5 million hectares</strong>, almost twice the area of Switzerland. The usual tool in Earth Engine stops at 1,024 pixels, so large patches needed a different approach. <a href="#method">How it was solved</a></p></div></div><div class="step" data-s="edge"><div class="card"><p class="kick">Emmental 🧀, Switzerland</p><h2>Distance to the edge</h2><p>Once patches are known, so are their edges. <span id="edgekey">Orange marks forest close to an edge, dark green the interior.</span><br><br>Edges are warmer in most regions and store on average <strong>16% less biomass</strong> than the interior.</p></div></div><div class="step" data-s="rondonia"><div class="card"><p class="kick">Rondônia, Brazil</p><h2>Fragmentation in practice</h2><p>Clearing along roads has divided the rainforest into strips and islands. What is lost is not only area, but also connection.<br><br>Size matters for growth: in the United States, a hectare in a very large forest is on average <strong>38% more productive</strong> than an isolated one.</p></div></div><div class="step" data-s="world2"><div class="card"><p class="kick">Worldwide</p><h2>A global trend</h2><p>Between 2000 and 2020, <strong>more than half of the world’s forests became more fragmented</strong>, most strongly in the tropics. In protected tropical areas, fragmentation was up to <strong>82% lower</strong>.</p></div></div><div class="step" data-s="explore"><div class="card"><p class="kick">Your turn</p><h2>Explore the map</h2><p>Every forest patch on Earth in 2010. Click on a forest to see its size.</p><div class="places"><button type="button" data-at="46.95,7.85,11">Switzerland</button><button type="button" data-at="-10.3,-62.8,10">Rondônia</button><button type="button" data-at="45.9,-123.2,10">Oregon</button></div>
+<div class="toggle" role="group" aria-label="Colours"><button type="button" data-layer="patches" aria-pressed="true">Separate patches</button><button type="button" data-layer="size" aria-pressed="false">Patch size</button></div>
+<label class="fade">Forest layer <input type="range" id="fade" min="0" max="100" value="80"></label>
+<p id="info" aria-live="polite">No patch selected</p></div></div></div></div>
+<div class="after">
+<section class="wrap" id="method"><h2>How the map was made</h2>
+<p>The patches were mapped with Google Earth Engine. Finding connected pixels is simple in principle. The difficulty is scale: some forests span large parts of a continent, and a method has to handle them as well as groups of a few trees.</p>
+<h3>Small patches</h3><p>Earth Engine has a function that labels connected pixels, <code>connectedComponents</code>. It works up to 1,024 pixels, at most about 90 hectares. That covers most patches, but not the large ones.</p>
+<h3>Large patches</h3><p>Everything above the limit was exported and labelled in Python, continent by continent, then loaded back into Earth Engine. To measure these patches, we used <code>reduceToVectorsStreaming</code>. Normally this would trace the outline of every forest, which becomes impossible for shapes this complex. The solution was to keep only the bounding box of each patch. The outline is never needed, because the area is added up along the way. The label then connects the result back to the map.</p>
+<pre><code>// 1. Forest: at least 30% canopy cover
+var forest = treeCover2010.gte(30).selfMask();
 
-  function set(i, v) { document.getElementById(i).textContent = v; }
-  function show(s) {
-    stage.className = 'stage ' + s;
-    set('al', 'forest area'); set('el', 'on the edge');
-    set('note', /^(look|mask|patches)$/.test(s) ? 'Image: Sentinel-2 cloudless 2024 by EOX. Forest: 2010.' : s === 'world' ? 'Source: Zou et al., Science 2025' : 'Simplified illustration, not real data');
-    if (s === 'world' || s === 'look' || s === 'mask' || s === 'patches') return;
-    var f = L[s][0], edge = 0;
-    cells.forEach(function (c) {
-      var p = f(c[1], c[2]);
-      c[0].style.transform = 'translate(' + (p.x + (p.dx || 0)) + 'px,' + p.y + 'px)';
-      c[0].setAttribute('class', 'c' + (p.e ? ' e' : '') + (p.small ? ' small' : ''));
-      if (p.e) edge++;
-    });
-    if (s === 'compare') { edge = 2 * 18 + 2 * 24 - 4 + 16 * 8; }
-    document.getElementById('a').textContent = '100%';
-    document.getElementById('p').textContent = L[s][1];
-    document.getElementById('e').textContent = Math.round(100 * edge / cells.length) + '%';
-  }
-  var steps = [].slice.call(document.querySelectorAll('.step')), cur = null;
-  function pick() {
-    var line = innerHeight * 0.55, best = steps[0];
-    steps.forEach(function (s) { if (s.getBoundingClientRect().top <= line) best = s; });
-    if (best !== cur) { cur = best; steps.forEach(function (s) { s.classList.toggle('on', s === best); }); show(best.dataset.s); }
-  }
-  addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick); pick();
-})();
-</script>
+// 2. Small patches: label connected pixels directly
+var small = forest.connectedComponents({
+  connectedness: ee.Kernel.plus(1),   // four neighbours
+  maxSize: 1024                       // the limit
+});
+
+// 3. Large patches, labelled in Python: sum up each one,
+//    but keep only its bounding box
+var large = largePatchLabels
+  .addBands(ee.Image.pixelArea())
+  .reduceToVectorsStreaming({
+    reducer: ee.Reducer.sum(),
+    geometryType: 'bb',               // no outlines
+    eightConnected: false,
+    maxPixels: 1e14
+  });
+
+// 4. Write the sizes back onto the map, using the label
+var size = largePatchLabels.remap(labels, areas);</code></pre>
+<p>This is a shortened version that shows the idea.</p>
+<h3>Key facts</h3>
+<table><tr><td>Forest data</td><td>Tree canopy cover 2010, Hansen et al. (2013), from Landsat images</td></tr><tr><td>Resolution</td><td>About 30 m</td></tr><tr><td>Forest definition</td><td>At least 30% canopy cover</td></tr><tr><td>Connection</td><td>Four neighbours (shared sides)</td></tr><tr><td>This map</td><td>Drawn live by Earth Engine from the finished patches and delivered through a small Cloudflare service</td></tr></table>
+<h3>What the map cannot show</h3>
+<p><strong>Narrow gaps.</strong> A road much narrower than 30 m may not appear in the data, so two forests can count as one.</p>
+<p><strong>A fixed threshold.</strong> At 20% or 50% canopy cover instead of 30%, some patches would merge and others would break apart.</p>
+<p><strong>Type of forest.</strong> The data show tree cover. Plantations and natural forests look the same.</p>
+</section>
+<section class="wrap"><h2>The studies</h2><ul class="studies"><li><a href="https://www.science.org/doi/abs/10.1126/science.adr6450"><strong>Fragmentation increased in over half of global forests from 2000 to 2020</strong></a><span>Zou, Y., Crowther, T. W., Smith, G. R., ... Lauber, T., ... &amp; Zohner, C. M. <em>Science</em>, 2025</span></li><li><a href="https://www.nature.com/articles/s41559-026-03075-5"><strong>Larger forest patches have greater per-area productivity</strong></a><span>Zou, Y., Smith, G. R., Lauber, T., Wan, J., Ma, H., Gorelick, N., Zohner, C. M., &amp; Crowther, T. W. <em>Nature Ecology &amp; Evolution</em>, 2026</span></li><li><a href="https://doi.org/10.1038/s41559-025-02840-2"><strong>A globally consistent negative effect of edge on aboveground forest biomass</strong></a><span>Yang, G., Crowther, T. W., Lauber, T., Zohner, C. M., &amp; Smith, G. R. <em>Nature Ecology &amp; Evolution</em>, 2025</span></li><li><a href="https://doi.org/10.1038/s43247-025-02626-1"><strong>Forest edges are globally warmer than interiors and exceed optimal temperatures for vegetation productivity</strong></a><span>Reek, J. E., Crowther, T. W., Lauber, T., ... &amp; Smith, G. R. <em>Communications Earth &amp; Environment</em>, 2025</span></li><li><a href="https://doi.org/10.1016/j.oneear.2026.101748"><strong>Field edges enhance crop yields in wet regions but suppress yields in dry regions across the United States</strong></a><span>Yang, G., Smith, G. R., Crowther, T. W., Lauber, T., &amp; Zohner, C. M. <em>One Earth</em>, 2026</span></li></ul><p>Yibiao Zou, Gayoung Yang and Josephine Reek led these studies at the Crowther Lab, ETH Zurich. I contributed datasets and code.</p></section>
+<footer><a href="/">About Thomas Lauber</a></footer>
+</div></main>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function () {
-  var HELPER = 'https://forest-map.thomaslauber.com';
-  var info = document.getElementById('patchinfo'), ask = 0, picked = null, failed = false;
-  if (!window.L) { info.textContent = 'The map could not be loaded.'; return; }
-  var map = L.map('patchmap', { minZoom: 3, maxZoom: 14, scrollWheelZoom: false, dragging: !L.Browser.mobile, worldCopyJump: true }).setView([46.95, 7.85], 11);
-  var light = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/terrain-light_3857/default/g/{z}/{y}/{x}.jpg', { attribution: 'Terrain Light by EOX, data &copy; OpenStreetMap contributors and others' });
-  var sat = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg', { className: 'sat', attribution: 'Sentinel-2 cloudless by EOX (modified Copernicus Sentinel data 2024)' }).addTo(map);
+  var HELPER = 'https://forest-map.thomaslauber.com', box = document.getElementById('map'), info = document.getElementById('info');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, state = '', picked = null, ask = 0, edgeFails = false;
+  if (!window.L) return;
+  var map = L.map(box, { zoomSnap: 0, zoomControl: false, scrollWheelZoom: false, dragging: false, touchZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, minZoom: 1, maxZoom: 16 });
+  L.control.zoom({ position: 'topright' }).addTo(map); map.attributionControl.setPrefix('');
+  map.createPane('sat').style.zIndex = 210;
+  ['size', 'patches', 'edge', 'picked'].forEach(function (n, i) { var p = map.createPane(n); p.style.zIndex = 220 + i; p.classList.add('fx'); });
+  map.getPane('picked').style.opacity = 1;
+  L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg', { pane: 'sat', maxNativeZoom: 14, maxZoom: 16, keepBuffer: 4, attribution: 'Sentinel-2 cloudless 2024 by EOX (modified Copernicus Sentinel data)' }).addTo(map);
   var layers = {};
-  ['size', 'patches'].forEach(function (n) {
-    layers[n] = L.tileLayer(HELPER + '/' + n + '/{z}/{x}/{y}', { opacity: 0.8, zIndex: 5, attribution: 'Forest patches: Zou et al. 2026' });
-    layers[n].on('tileerror', function () { if (!failed) { failed = true; info.textContent = 'The forest layer is not available right now.'; } });
-  });
-  layers.patches.addTo(map); document.getElementById('ramp').style.visibility = 'hidden'; map.attributionControl.setPrefix('');
-  map.on('click', function () { map.scrollWheelZoom.enable(); }); map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
-  document.querySelectorAll('[data-layer]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      document.querySelectorAll('[data-layer]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); map.removeLayer(layers[o.dataset.layer]); });
-      layers[b.dataset.layer].addTo(map); document.getElementById('ramp').style.visibility = b.dataset.layer === 'size' ? '' : 'hidden';
+  ['size', 'patches', 'edge'].forEach(function (n) { layers[n] = L.tileLayer(HELPER + '/' + n + '/{z}/{x}/{y}', { pane: n, minZoom: n === 'edge' ? 10 : 6, maxNativeZoom: 14, maxZoom: 16, attribution: 'Forest patches 2010: Zou et al. 2026' }); });
+  layers.edge.on('tileerror', function () { if (!edgeFails) { edgeFails = true; document.getElementById('edgekey').textContent = ''; if (state === 'edge') blend({ patches: .8 }); } });
+  var E = [46.87, 7.752], V = {
+    world: [[22, 12], 2.2, {}], look: [E, 12.6, {}, ['patches']], mask: [E, 12.6, { patches: .7 }], patches: [E, 12.6, { patches: .8 }],
+    pixel: [[46.8655, 7.7415], 15.6, { patches: .75 }], large: [[45.9, -122.6], 8.2, { size: .8 }], edge: [E, 12.6, { edge: .9 }],
+    rondonia: [[-10.3, -62.8], 9.6, { size: .8 }], world2: [[2, 12], 2.2, {}], explore: [[46.95, 7.85], 10.8, { patches: .8 }]
+  };
+  function blend(want, pre) {
+    Object.keys(layers).forEach(function (n) {
+      var pane = map.getPane(n), on = want[n] != null, soon = pre && pre.indexOf(n) >= 0;
+      if (on || soon) layers[n].addTo(map); pane.style.opacity = on ? want[n] : 0;
+      clearTimeout(pane.timer); if (!on && !soon) pane.timer = setTimeout(function () { map.removeLayer(layers[n]); }, 900);
     });
-  });
-  document.querySelectorAll('[data-base]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      document.querySelectorAll('[data-base]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
-      map.removeLayer(b.dataset.base === 'sat' ? light : sat); (b.dataset.base === 'sat' ? sat : light).addTo(map);
-    });
-  });
-  document.getElementById('fade').addEventListener('input', function () { var o = this.value / 100; layers.size.setOpacity(o); layers.patches.setOpacity(o); if (picked) picked.setOpacity(o); });
-  document.querySelectorAll('.places button').forEach(function (b) {
-    b.addEventListener('click', function () { var v = b.dataset.at.split(',').map(Number); if (picked) { map.removeLayer(picked); picked = null; } ask++; info.textContent = 'Click on a forest to see the size of its patch.'; map.setView([v[0], v[1]], v[2]); });
-  });
-  function area(ha) { return ha < 10 ? ha.toFixed(1) : Math.round(ha).toLocaleString('en'); }
-  map.on('click', function (e) {
-    var n = ++ask, p = e.latlng.wrap(), at = p.lng.toFixed(5) + ',' + p.lat.toFixed(5);
+  }
+  function aim(c, z) {
+    var phone = innerWidth <= 760, p = map.project(c, z);
+    return map.unproject(phone ? p.add([0, box.clientHeight * .17]) : p.subtract([Math.min(innerWidth * .15, 220), 0]), z);
+  }
+  function show(s) {
+    var v = V[s], z = v[1] + (/^world/.test(s) ? Math.log(Math.max(innerWidth, innerHeight * .8) / 1200) / Math.LN2 * .8 : innerWidth <= 760 ? -.5 : 0), from = state; state = s;
+    box.className = box.className.replace(/ ?\b(world2?|look|mask|patches|pixel|large|edge|rondonia|explore)\b/g, '') + ' ' + s;
     if (picked) { map.removeLayer(picked); picked = null; }
-    info.textContent = 'Looking it up...';
+    var w = {}; Object.keys(v[2]).forEach(function (n) { w[n === 'edge' && edgeFails ? 'patches' : n] = v[2][n]; });
+    blend(w, v[3]);
+    var same = from && V[from][0] === v[0] && V[from][1] === v[1];
+    if (!from || calm) map.setView(aim(v[0], z), z, { animate: false }); else if (!same) map.flyTo(aim(v[0], z), z, { duration: 2.4 });
+    var ex = s === 'explore'; map.doubleClickZoom[ex ? 'enable' : 'disable'](); map.dragging[ex && !L.Browser.mobile ? 'enable' : 'disable'](); map.touchZoom[ex ? 'enable' : 'disable']();
+    if (ex) { colours('patches'); document.getElementById('fade').value = 80; info.textContent = 'No patch selected'; }
+  }
+  var steps = [].slice.call(document.querySelectorAll('.step')), cur = null;
+  function pick() {
+    var line = innerHeight * .75, best = steps[0];
+    steps.forEach(function (s) { if (s.querySelector('.card').getBoundingClientRect().top <= line) best = s; });
+    if (best !== cur) { cur = best; show(best.dataset.s); }
+  }
+  addEventListener('scroll', pick, { passive: true }); addEventListener('resize', function () { map.invalidateSize(); pick(); }); pick();
+
+  var colour = 'patches', fade = document.getElementById('fade');
+  function colours(n) { colour = n; document.querySelectorAll('[data-layer]').forEach(function (o) { o.setAttribute('aria-pressed', o.dataset.layer === n); }); var w = {}; w[n] = fade.value / 100; if (state === 'explore') blend(w); }
+  document.querySelectorAll('[data-layer]').forEach(function (b) { b.addEventListener('click', function () { colours(b.dataset.layer); }); });
+  fade.addEventListener('input', function () { map.getPane(colour).style.opacity = fade.value / 100; });
+  document.querySelectorAll('.places button').forEach(function (b) { b.addEventListener('click', function () { var v = b.dataset.at.split(',').map(Number), c = [v[0], v[1]]; if (calm) map.setView(aim(c, v[2]), v[2]); else map.flyTo(aim(c, v[2]), v[2], { duration: 2.4 }); }); });
+  map.on('click', function (e) {
+    if (state !== 'explore') return;
+    var n = ++ask, p = e.latlng.wrap(), at = p.lng.toFixed(5) + ',' + p.lat.toFixed(5);
+    if (picked) { map.removeLayer(picked); picked = null; } info.textContent = 'Looking it up...';
     fetch(HELPER + '/patch?at=' + at).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
-      if (n !== ask) return;
-      if (d.hectares == null) { info.textContent = 'No forest here. Try another spot.'; return; }
-      info.textContent = 'This patch covers ' + area(d.hectares) + ' hectares.';
-      picked = L.tileLayer(HELPER + '/selected/{z}/{x}/{y}?at=' + at, { zIndex: 6, opacity: document.getElementById('fade').value / 100 }).addTo(map);
+      if (n !== ask || state !== 'explore') return;
+      if (d.hectares == null) { info.textContent = 'No forest at this spot'; return; }
+      info.textContent = 'This patch covers ' + (d.hectares < 10 ? d.hectares.toFixed(1) : Math.round(d.hectares).toLocaleString('en')) + ' hectares';
+      picked = L.tileLayer(HELPER + '/selected/{z}/{x}/{y}?at=' + at, { pane: 'picked', minZoom: 6, maxNativeZoom: 14, maxZoom: 16 }).addTo(map);
     }).catch(function () { if (n === ask) info.textContent = 'That did not work. Please try again.'; });
   });
 })();
